@@ -1,0 +1,201 @@
+matricula,nome,curso,data_nascimento,ano_ingresso,coeficiente
+2215180000,Nelson da Costa,Engenharia de Controle e Automação,05/04/2000,2022,8.68
+1815070001,Vera Mendonça,Engenharia Civil,08/04/2000,2018,7.53
+2615090002,Ana Rodrigues,Engenharia Elétrica,15/04/2003,2026,7.95
+2415120003,Yasmin Silva,Engenharia de Produção,05/05/2002,2024,6.08
+1915090004,Mateus Santos,Engenharia Elétrica,12/02/2001,2019,9.24
+2515100005,Larissa Carvalho,Engenharia Mecânica,13/02/2000,2025,5.39
+1815140006,Rafael Mendes,Engenharia Química,25/04/2001,2018,6.45
+2415290007,Maria Oliveira,Engenharia de Materiais,21/08/2001,2024,9.17
+2515090008,Lucas Souza,Engenharia Elétrica,30/05/2002,2025,8.2
+2415290009,Amanda Oliveira,Engenharia de Materiais,07/02/2005,2024,9.57
+2415140010,Gustavo Pereira,Engenharia Química,05/08/2007,2024,6.32
+2615290011,Gabriel Mendonça,Engenharia de Materiais,19/12/2008,2026,7.14
+2615300012,Gustavo Meireles,Engenharia Eletrônica,25/02/2002,2026,5.24
+2415200013,Pedro Lima,Engenharia Naval,13/02/2002,2024,6.91
+2615080014,Bruno Ferreira,Engenharia da Computação,24/11/2004,2026,5.57
+2315070015,Ricardo Rodrigues,Engenharia Civil,14/05/2004,2023,5.79
+2615310016,Ana Mendonça,Sistemas da Informção,17/03/2004,2026,9.56
+2615200017,Laura Mendes,Engenharia Naval,05/04/2004,2026,6.87
+2315310018,Lucas Rodrigues,Sistemas da Informção,08/05/2001,2023,5.29
+1915130019,Ricardo Barbosa,Meteorologia,27/08/2001,2019,5.35
+2015140020,Mateus Rodrigues,Engenharia Química,31/08/2002,2020,7.75
+2615310021,Beatriz Ferreira,Sistemas da Informção,23/12/2003,2026,6.01
+2515100022,Rafael Meireles,Engenharia Mecânica,04/08/2005,2025,6.24
+2615180023,Maria Santos,Engenharia de Controle e Automação,08/10/2000,2026,5.04
+2115070024,Walter Mendes,Engenharia Civil,28/01/2000,2021,6.65
+2515180025,Thiago Oliveira,Engenharia de Controle e Automação,05/09/2004,2025,8.62
+2515310026,Ricardo Barbosa,Sistemas da Informção,07/07/2003,2025,5.47
+2415090027,Vera Nogueira,Engenharia Elétrica,28/08/2005,2024,8.65
+1815090028,Vera Mendes,Engenharia Elétrica,11/12/2001,2018,9.0
+2115100029,Pedro Oliveira,Engenharia Mecânica,05/08/2003,2021,7.11
+2615070030,Beatriz Almeida,Engenharia Civil,21/01/2007,2026,10.0
+2115280031,Leonardo Silva,Licenciatura em Computação,16/07/2001,2021,7.41
+2015090032,Laura Meireles,Engenharia Elétrica,13/01/2000,2020,6.33
+2415130033,Yasmin Almeida,Meteorologia,26/12/2004,2024,7.78
+2115290034,Walter Fernandes,Engenharia de Materiais,02/04/2002,2021,7.9
+2515100035,Amanda da Silva,Engenharia Mecânica,06/09/2000,2025,5.28
+1915200036,Thiago Costa,Engenharia Naval,22/02/2002,2019,9.31
+2615120037,Felipe da Costa,Engenharia de Produção,07/05/2006,2026,8.35
+2415280038,Camila Oliveira,Licenciatura em Computação,21/11/2004,2024,6.5
+2515200039,Camila Costa,Engenharia Naval,04/10/2000,2025,5.37
+2315290040,Julia Ferreira,Engenharia de Materiais,15/03/2003,2023,9.17
+2615080041,Walter Nunes,Engenharia da Computação,27/11/2009,2026,7.77
+2015290042,Rose Moura,Engenharia de Materiais,04/02/2001,2020,8.71
+2115130043,Luana Carvalho,Meteorologia,07/06/2004,2021,8.44
+2515290044,Laura Carvalho,Engenharia de Materiais,03/01/2008,2025,8.17
+1815120045,Leonardo Carvalho,Engenharia de Produção,21/03/2000,2018,9.9
+2615130046,Lucas Mendonça,Meteorologia,18/07/2007,2026,5.05
+2615080047,Maria Pereira,Engenharia da Computação,19/06/2002,2026,7.76
+2215120048,Carla Lima,Engenharia de Produção,29/01/2000,2022,6.79
+2315310049,Vera Oliveira,Sistemas da Informção,29/09/2001,2023,9.37
+2115280050,Larissa Mendonça,Licenciatura em Computação,29/03/2002,2021,7.06
+2415310051,Lucas Mendonça,Sistemas da Informção,28/11/2005,2024,8.68
+1915090052,Gabriel Carvalho,Engenharia Elétrica,28/01/2002,2019,7.35
+2215310053,Julia Almeida,Sistemas da Informção,08/04/2005,2022,5.12
+2215070054,Julia Meireles,Engenharia Civil,12/05/2005,2022,8.21
+1915290055,Felipe Moura,Engenharia de Materiais,19/03/2000,2019,9.81
+2415120056,Beatriz da Silva,Engenharia de Produção,26/12/2001,2024,6.57
+2415200057,Larissa Ferreira,Engenharia Naval,09/04/2001,2024,5.22
+2615140058,Carla Silva,Engenharia Química,31/12/2008,2026,8.71
+2415070059,Vera Barros,Engenharia Civil,30/11/2005,2024,6.65
+2215100060,Camila Moura,Engenharia Mecânica,22/05/2001,2022,7.04
+2615280061,Felipe Pereira,Licenciatura em Computação,14/04/2004,2026,8.32
+2215090062,Felipe Moura,Engenharia Elétrica,27/09/2002,2022,5.0
+2315300063,Rafael Barros,Engenharia Eletrônica,15/08/2006,2023,8.38
+1915290064,Thiago Fernandes,Engenharia de Materiais,22/09/2002,2019,8.16
+2215180065,Camila Costa,Engenharia de Controle e Automação,05/04/2003,2022,5.12
+2415140066,Gabriel Fernandes,Engenharia Química,07/10/2007,2024,8.59
+2415180067,Felipe Fernandes,Engenharia de Controle e Automação,26/03/2001,2024,9.79
+2615180068,Thiago Almeida,Engenharia de Controle e Automação,15/02/2000,2026,5.67
+2615200069,Bruno Moura,Engenharia Naval,25/06/2008,2026,9.46
+2515280070,Larissa Mendonça,Licenciatura em Computação,28/12/2008,2025,7.37
+2615300071,Beatriz Oliveira,Engenharia Eletrônica,08/11/2004,2026,6.37
+2115290072,Maria Pereira,Engenharia de Materiais,11/06/2004,2021,9.47
+2115090073,Maria Lima,Engenharia Elétrica,05/12/2002,2021,8.53
+2315100074,Maria Nogueira,Engenharia Mecânica,14/08/2006,2023,5.31
+2215310075,Leonardo Nogueira,Sistemas da Informção,28/07/2005,2022,9.46
+2615310076,Leonardo Nogueira,Sistemas da Informção,29/10/2008,2026,6.1
+2515080077,Gabriel Carvalho,Engenharia da Computação,11/07/2006,2025,8.34
+2515280078,Yasmin Meireles,Licenciatura em Computação,18/10/2002,2025,5.13
+2415280079,Felipe Barbosa,Licenciatura em Computação,06/08/2001,2024,5.25
+2515120080,Felipe Santos,Engenharia de Produção,25/06/2003,2025,9.4
+1815310081,Beatriz Nogueira,Sistemas da Informção,31/01/2001,2018,6.24
+2015300082,Leonardo Silva,Engenharia Eletrônica,04/11/2003,2020,7.82
+2315280083,Julia Almeida,Licenciatura em Computação,20/10/2004,2023,9.82
+2215070084,Walter da Costa,Engenharia Civil,01/10/2002,2022,9.64
+2415130085,Gustavo Moura,Meteorologia,03/04/2006,2024,7.96
+2615090086,Leonardo Mendes,Engenharia Elétrica,12/11/2005,2026,5.34
+2415300087,Nelson Santos,Engenharia Eletrônica,14/02/2000,2024,9.8
+2415280088,Nelson Almeida,Licenciatura em Computação,17/12/2002,2024,9.83
+2515300089,Beatriz Barroso,Engenharia Eletrônica,27/07/2008,2025,8.66
+2515180090,Beatriz Santos,Engenharia de Controle e Automação,19/08/2004,2025,8.05
+2515120091,Felipe Santos,Engenharia de Produção,16/03/2000,2025,6.06
+2215200092,Yasmin Carvalho,Engenharia Naval,29/12/2005,2022,6.38
+2415300093,Ana Ferreira,Engenharia Eletrônica,25/09/2003,2024,6.2
+2515310094,Fernanda Mendes,Sistemas da Informção,03/01/2007,2025,6.47
+2215140095,Felipe Pereira,Engenharia Química,12/10/2003,2022,7.37
+2615120096,Thiago Souza,Engenharia de Produção,23/06/2006,2026,7.27
+2315070097,Rafael Carvalho,Engenharia Civil,18/12/2003,2023,9.75
+2115130098,Walter Cardoso,Meteorologia,09/08/2003,2021,8.62
+2115290099,Mateus Ferreira,Engenharia de Materiais,12/04/2001,2021,5.9
+2615290100,Ana Pereira,Engenharia de Materiais,31/12/2000,2026,5.63
+1815200101,Laura Fernandes,Engenharia Naval,16/05/2001,2018,7.39
+2215300102,Camila Cardoso,Engenharia Eletrônica,27/02/2000,2022,5.33
+2015310103,Fernanda Costa,Sistemas da Informção,31/10/2002,2020,6.52
+2515290104,Gabriel da Costa,Engenharia de Materiais,14/10/2007,2025,6.53
+2115290105,Larissa da Silva,Engenharia de Materiais,03/11/2003,2021,5.79
+2015080106,Lucas Rodrigues,Engenharia da Computação,15/07/2001,2020,8.45
+2115290107,Fernanda Nunes,Engenharia de Materiais,10/12/2000,2021,8.51
+2215310108,Bruno Costa,Sistemas da Informção,19/11/2003,2022,8.31
+2215280109,Rose Barros,Licenciatura em Computação,02/02/2002,2022,5.83
+2615300110,Rafael Barroso,Engenharia Eletrônica,03/08/2008,2026,7.99
+2215080111,Ricardo Nogueira,Engenharia da Computação,08/02/2005,2022,9.81
+2515100112,Leonardo Barbosa,Engenharia Mecânica,15/11/2002,2025,9.58
+2515070113,Lucas Barbosa,Engenharia Civil,12/08/2006,2025,7.04
+2015120114,Camila Moura,Engenharia de Produção,23/07/2001,2020,7.48
+2215120115,Vera Meireles,Engenharia de Produção,25/02/2005,2022,7.02
+2515090116,Thiago Silva,Engenharia Elétrica,07/01/2008,2025,7.59
+2215100117,Larissa Fernandes,Engenharia Mecânica,30/03/2003,2022,6.44
+2115130118,Ricardo Pereira,Meteorologia,10/03/2000,2021,7.75
+2115070119,Amanda Nogueira,Engenharia Civil,31/08/2001,2021,5.59
+2515300120,Leonardo Lima,Engenharia Eletrônica,15/04/2006,2025,7.76
+2615130121,Felipe Barros,Meteorologia,28/03/2009,2026,5.35
+2615290122,Mateus Nogueira,Engenharia de Materiais,10/01/2005,2026,8.63
+2515100123,Leonardo Barbosa,Engenharia Mecânica,12/08/2002,2025,6.66
+2515120124,Mateus Rodrigues,Engenharia de Produção,23/04/2006,2025,6.19
+2515130125,Felipe Oliveira,Meteorologia,13/07/2005,2025,9.94
+2515080126,Yasmin Mendes,Engenharia da Computação,17/03/2002,2025,9.83
+2515080127,Camila da Costa,Engenharia da Computação,05/12/2008,2025,7.05
+2515310128,Nelson Lima,Sistemas da Informção,11/05/2001,2025,8.12
+2315140129,Felipe Mendes,Engenharia Química,13/09/2001,2023,9.77
+2615080130,Nelson Pereira,Engenharia da Computação,03/10/2007,2026,6.17
+2515280131,Vera Nunes,Licenciatura em Computação,10/12/2001,2025,9.52
+2215120132,João Santos,Engenharia de Produção,14/06/2000,2022,5.73
+2015070133,Thiago Nogueira,Engenharia Civil,28/10/2002,2020,6.91
+2515140134,Vera Oliveira,Engenharia Química,15/05/2003,2025,6.28
+2615280135,Ana Almeida,Licenciatura em Computação,15/02/2004,2026,9.73
+2415300136,Gustavo Nunes,Engenharia Eletrônica,08/02/2003,2024,6.91
+2215080137,Jéssica Barbosa,Engenharia da Computação,13/11/2004,2022,6.37
+2515290138,Gustavo Moura,Engenharia de Materiais,20/04/2000,2025,9.01
+2215140139,Gabriel Mendes,Engenharia Química,25/12/2003,2022,8.3
+1815290140,Leonardo Lima,Engenharia de Materiais,02/08/2001,2018,7.9
+2215120141,Ana Laura Lima,Engenharia de Produção,14/12/2001,2022,5.88
+2615100142,Luana Rodrigues,Engenharia Mecânica,27/05/2005,2026,5.82
+2315310143,Rose Fernandes,Sistemas da Informção,15/02/2004,2023,9.81
+2615120144,Luana Oliveira,Engenharia de Produção,26/02/2006,2026,6.97
+2515120145,Beatriz Rodrigues,Engenharia de Produção,24/11/2001,2025,8.36
+2515080146,Gustavo Meireles,Engenharia da Computação,29/10/2003,2025,9.72
+2215300147,Camila Barroso,Engenharia Eletrônica,04/02/2000,2022,6.17
+2515120148,Amanda Lima,Engenharia de Produção,24/11/2006,2025,8.48
+2415290149,Amanda Nogueira,Engenharia de Materiais,23/01/2007,2024,6.85
+2315070150,Bruno Almeida,Engenharia Civil,12/11/2003,2023,7.72
+2415290151,Nelson Souza,Engenharia de Materiais,04/04/2000,2024,9.75
+2115140152,Leonardo Almeida,Engenharia Química,20/11/2001,2021,9.86
+2015310153,João Santos,Sistemas da Informção,07/10/2003,2020,5.34
+2115180154,Mateus Rodrigues,Engenharia de Controle e Automação,25/06/2003,2021,5.74
+2215280155,Ricardo Barroso,Licenciatura em Computação,18/03/2000,2022,6.25
+2015080156,Lucas da Costa,Engenharia da Computação,26/06/2000,2020,8.94
+2015290157,Gustavo Santos,Engenharia de Materiais,05/01/2000,2020,8.71
+2515300158,Thiago da Costa,Engenharia Eletrônica,17/06/2001,2025,7.97
+2515090159,Bruno Ferreira,Engenharia Elétrica,22/07/2000,2025,5.54
+1915120160,Walter Almeida,Engenharia de Produção,05/10/2001,2019,5.33
+2615130161,Beatriz Barroso,Meteorologia,13/06/2009,2026,9.97
+2615200162,Thiago Nunes,Engenharia Naval,04/07/2007,2026,8.97
+2515180163,Pedro Mendes,Engenharia de Controle e Automação,11/07/2006,2025,9.14
+2315090164,Felipe Nogueira,Engenharia Elétrica,22/06/2001,2023,6.27
+1915070165,Yago Lima,Engenharia Civil,04/07/2001,2019,8.72
+2615100166,Jéssica Lima,Engenharia Mecânica,22/06/2009,2026,5.61
+2215120167,Jéssica Moura,Engenharia de Produção,19/02/2004,2022,7.54
+2315100168,Luana Moura,Engenharia Mecânica,04/06/2001,2023,8.81
+2615310169,Gustavo Oliveira,Sistemas da Informção,20/10/2006,2026,8.37
+2015290170,Amanda Silva,Engenharia de Materiais,25/12/2000,2020,6.54
+2015280171,Camila Souza,Licenciatura em Computação,22/10/2000,2020,7.0
+1915130172,Luana Mendonça,Meteorologia,07/09/2000,2019,6.88
+2315290173,Bruno Santos,Engenharia de Materiais,11/12/2002,2023,8.88
+1815280174,Gustavo Barroso,Licenciatura em Computação,25/03/2001,2018,8.09
+2515140175,Vera Costa,Engenharia Química,16/07/2004,2025,8.04
+2615070176,Carla Carvalho,Engenharia Civil,14/06/2003,2026,5.55
+2115090177,Vera Moura,Engenharia Elétrica,02/10/2000,2021,5.04
+2215290178,Rafael Barros,Engenharia de Materiais,04/06/2002,2022,5.04
+2015090179,Ana Laura Nogueira,Engenharia Elétrica,23/09/2002,2020,6.15
+2415200180,Amanda Moura,Engenharia Naval,23/07/2005,2024,8.2
+2415200181,Rafael da Costa,Engenharia Naval,17/07/2003,2024,5.39
+2615140182,Laura Nunes,Engenharia Química,17/02/2001,2026,7.55
+2215180183,Ricardo Souza,Engenharia de Controle e Automação,20/03/2002,2022,5.76
+2015310184,Mateus Mendes,Sistemas da Informção,16/11/2001,2020,7.32
+2515140185,Gustavo Barbosa,Engenharia Química,26/05/2007,2025,6.37
+2515300186,João Souza,Engenharia Eletrônica,02/01/2004,2025,6.84
+2615090187,Rafael Costa,Engenharia Elétrica,19/08/2001,2026,7.77
+2515310188,Yasmin Mendonça,Sistemas da Informção,21/10/2000,2025,5.94
+2515070189,Larissa Fernandes,Engenharia Civil,23/06/2000,2025,5.42
+2115130190,Nelson Cardoso,Meteorologia,15/08/2000,2021,7.62
+2315290191,Larissa Cardoso,Engenharia de Materiais,14/07/2005,2023,8.87
+2315070192,Vera Barroso,Engenharia Civil,04/06/2000,2023,7.79
+2215140193,Felipe Nunes,Engenharia Química,22/12/2005,2022,6.96
+2215100194,Larissa Pereira,Engenharia Mecânica,21/07/2001,2022,8.96
+2615120195,Leonardo Lima,Engenharia de Produção,12/01/2006,2026,6.54
+2515180196,Yago Barros,Engenharia de Controle e Automação,05/04/2005,2025,5.77
+2615130197,Rafael da Costa,Meteorologia,02/09/2008,2026,8.31
+2415280198,Ricardo Barroso,Licenciatura em Computação,06/03/2002,2024,9.16
+2515080199,Mateus Barroso,Engenharia da Computação,12/07/2002,2025,8.38
