@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, send_file
+from flask import Flask, request, jsonify, send_file,  render_template
 import pandas as pd
 import os
 
@@ -7,6 +7,10 @@ CSV_PATH = "dados.csv"
 
 # Carrega o CSV 
 df = pd.read_csv(CSV_PATH)
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 # 1. Listar todos
 @app.route("/registros", methods=["GET"])
@@ -44,6 +48,38 @@ def deletar(matricula):
 def exportar_csv():
     return send_file(CSV_PATH, mimetype="text/csv", as_attachment=True, download_name="dados_atualizados.csv")
 
+CAMPO_ID = "matricula"
+
+# 6. Lista os campos que o usuário pode escolher para gerar o gráfico
+@app.route("/campos", methods=["GET"])
+def listar_campos():
+    campos = [coluna for coluna in df.columns if coluna != CAMPO_ID]
+    return jsonify(campos)
+
+# 7. Retorna os dados prontos para gerar o gráfico que o usuário escolheu
+@app.route("/grafico", methods=["GET"])
+def dados_grafico():
+    campo = request.args.get("campo")
+    tipo = request.args.get("tipo")
+
+    if campo is None or campo == CAMPO_ID or campo not in df.columns:
+        return jsonify({"erro": "Campo inválido"}), 400
+
+    if tipo not in ("pizza", "barras", "dispersao"):
+        return jsonify({"erro": "Tipo de gráfico inválido"}), 400
+
+    if tipo == "dispersao":
+        return jsonify({
+            "x": df.index.tolist(),
+            "y": df[campo].tolist()
+        })
+
+    # para pizza e barras
+    contagem = df[campo].value_counts()
+    return jsonify({
+        "labels": contagem.index.tolist(),
+        "valores": contagem.values.tolist()
+    })
+
 if __name__ == "__main__":
     app.run(debug=True)
-    
