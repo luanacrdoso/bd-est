@@ -119,6 +119,20 @@ def dados_grafico():
         "labels": contagem.index.tolist(),
         "valores": contagem.values.tolist()
     })
+# 8. Atualiza um registro existente , bendito seja o PUT 
+@app.route("/registros/<int:matricula>", methods=["PUT"])
+def atualizar(matricula):
+    global df
+    if matricula not in df["matricula"].values:
+        return jsonify({"erro": "Registro não encontrado para atualização."}), 404
+
+    atualizado = request.json
+    for campo in atualizado:
+        if campo in df.columns and campo != "matricula":
+            df.loc[df["matricula"] == matricula, campo] = atualizado[campo]
+
+    salvar_csv()
+    return jsonify({"mensagem": "Registro atualizado com sucesso"}), 200
 
 if __name__ == "__main__":
     app.run(debug=True)
