@@ -1,7 +1,7 @@
 matricula,nome,curso,data_nascimento,ano_ingresso,coeficiente
-2215180000,Nelson da Costa,Engenharia de Controle e Automação,05/04/2000,2022,8.68
+2215180000,Nelson da Costa,Engenharia de Controle e Automação,2003-05-22,2022,8.78
 1815070001,Vera Mendonça,Engenharia Civil,08/04/2000,2018,7.53
-2615090002,Ana Rodrigues,Engenharia Elétrica,15/04/2003,2026,7.95
+2615090002,Ana Rodrigues,Engenharia Elétrica,2004-12-03,2026,9.0
 2415120003,Yasmin Silva,Engenharia de Produção,05/05/2002,2024,6.08
 1915090004,Mateus Santos,Engenharia Elétrica,12/02/2001,2019,9.24
 2515100005,Larissa Carvalho,Engenharia Mecânica,13/02/2000,2025,5.39

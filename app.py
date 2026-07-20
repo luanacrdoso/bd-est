@@ -119,6 +119,7 @@ def dados_grafico():
         "labels": contagem.index.tolist(),
         "valores": contagem.values.tolist()
     })
+
 # 8. Atualiza um registro existente , bendito seja o PUT 
 @app.route("/registros/<int:matricula>", methods=["PUT"])
 def atualizar(matricula):
@@ -133,6 +134,7 @@ def atualizar(matricula):
 
     salvar_csv()
     return jsonify({"mensagem": "Registro atualizado com sucesso"}), 200
+
 
 if __name__ == "__main__":
     app.run(debug=True)
