@@ -1,205 +1,22 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bd-est · Gráficos</title>
-<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-<style>
-  :root {
-    --bg: #11151c;
-    --painel: #1a2029;
-    --borda: #2a3140;
-    --texto: #e8ecf1;
-    --mudo: #8b93a3;
-    --acento: #2dd4bf;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--texto);
-    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding: 2.5rem 1.5rem;
-  }
-  main { max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 .25rem; }
-  .subtitulo { color: var(--mudo); margin: 0 0 1.75rem; font-size: .9rem; }
+{% extends 'base.html' %}
 
-  .painel {
-    background: var(--painel);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-  .controles {
-    display: flex;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    margin-bottom: 1.25rem;
-  }
-  .campo-controle { display: flex; flex-direction: column; gap: .4rem; }
-  label {
-    font-size: .7rem;
-    color: var(--mudo);
-    text-transform: uppercase;
-    letter-spacing: .06em;
-  }
-  select, button {
-    font-size: .9rem;
-    border-radius: 7px;
-    padding: .55rem .8rem;
-  }
-  select {
-    background: #0d1117;
-    color: var(--texto);
-    border: 1px solid var(--borda);
-    min-width: 160px;
-  }
-  select:focus, button:focus-visible {
-    outline: 2px solid var(--acento);
-    outline-offset: 1px;
-  }
-  button {
-    background: var(--acento);
-    color: #06231f;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-  }
-  button:hover { filter: brightness(1.08); }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-
-  #status {
-    font-size: .82rem;
-    color: var(--mudo);
-    min-height: 1.2em;
-    margin-bottom: .5rem;
-  }
-  #status.erro { color: #f18b8b; }
-  #grafico { min-height: 480px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-</style>
-</head>
-<body>
-<main>
-  <h1>Gráficos dos registros</h1>
-  <p class="subtitulo">Escolha o campo e o tipo de gráfico para visualizar a distribuição dos dados.</p>
-
-  <div class="painel">
-    <div class="controles">
-      <div class="campo-controle">
-        <label for="campo-select">Campo</label>
-        <select id="campo-select"></select>
-      </div>
-      <div class="campo-controle">
-        <label for="tipo-select">Tipo de gráfico</label>
-        <select id="tipo-select">
-          <option value="pizza">Pizza</option>
-          <option value="barras">Barras</option>
-          <option value="dispersao">Dispersão</option>
-        </select>
-      </div>
-      <button id="btn-gerar" type="button">Gerar gráfico</button>
+{% block conteudo %}
+<div class="painel" style="text-align: center; padding: 3rem 1.5rem;">
+    <h1 style="font-size: 2.2rem; margin-bottom: 1rem;">Bem-vindo ao Sistema de Registro Acadêmico</h1>
+    <p class="subtitulo" style="max-width: 600px; margin: 0 auto 2.5rem auto; line-height: 1.6;">
+        Este painel integrador permite o gerenciamento completo de dados dos alunos e a visualização dinâmica de métricas estatísticas através de gráficos.
+    </p>
+    
+    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/visualizar-alunos">
+            <button type="button" style="padding: 0.8rem 1.5rem;">Listar e Buscar Alunos</button>
+        </a>
+        <a href="/novo-aluno">
+            <button type="button" style="padding: 0.8rem 1.5rem;">Cadastrar Aluno</button>
+        </a>
+        <a href="/visualizar-graficos">
+            <button type="button" style="padding: 0.8rem 1.5rem;">Ver Gráficos</button>
+        </a>
     </div>
-
-    <div id="status"></div>
-    <div id="grafico"></div>
-  </div>
-</main>
-
-<script>
-  const selectCampo = document.getElementById("campo-select");
-  const selectTipo = document.getElementById("tipo-select");
-  const status = document.getElementById("status");
-  const btnGerar = document.getElementById("btn-gerar");
-
-  function mostrarErro(mensagem) {
-    status.textContent = mensagem;
-    status.classList.add("erro");
-  }
-
-  function limparStatus() {
-    status.textContent = "";
-    status.classList.remove("erro");
-  }
-
-  async function carregarCampos() {
-    try {
-      const resposta = await fetch("/campos");
-      if (!resposta.ok) throw new Error("não foi possível carregar os campos");
-      const campos = await resposta.json();
-
-      selectCampo.innerHTML = "";
-      campos.forEach(campo => {
-        const opcao = document.createElement("option");
-        opcao.value = campo;
-        opcao.textContent = campo;
-        selectCampo.appendChild(opcao);
-      });
-
-      if (campos.length > 0) {
-        atualizarGrafico();
-      }
-    } catch (erro) {
-      mostrarErro("Erro ao carregar campos: " + erro.message);
-    }
-  }
-
-  async function atualizarGrafico() {
-    const campo = selectCampo.value;
-    const tipo = selectTipo.value;
-    if (!campo) {
-      mostrarErro("Nenhum campo disponível para gerar gráfico.");
-      return;
-    }
-
-    limparStatus();
-    btnGerar.disabled = true;
-
-    try {
-      const url = `/grafico?campo=${encodeURIComponent(campo)}&tipo=${encodeURIComponent(tipo)}`;
-      const resposta = await fetch(url);
-      const dados = await resposta.json();
-
-      if (!resposta.ok) {
-        mostrarErro(dados.erro || "Erro ao gerar o gráfico.");
-        return;
-      }
-
-      let trace;
-      if (tipo === "pizza") {
-        trace = { type: "pie", labels: dados.labels, values: dados.valores };
-      } else if (tipo === "barras") {
-        trace = { type: "bar", x: dados.labels, y: dados.valores };
-      } else {
-        trace = { type: "scatter", mode: "markers", x: dados.x, y: dados.y };
-      }
-
-      const layout = {
-        paper_bgcolor: "transparent",
-        plot_bgcolor: "transparent",
-        font: { color: "#e8ecf1" },
-        margin: { t: 20, l: 55, r: 25, b: 55 },
-        xaxis: { automargin: true },
-        yaxis: { automargin: true }
-      };
-
-      Plotly.newPlot("grafico", [trace], layout, { responsive: true, displaylogo: false });
-    } catch (erro) {
-      mostrarErro("Erro de conexão: " + erro.message);
-    } finally {
-      btnGerar.disabled = false;
-    }
-  }
-
-  btnGerar.addEventListener("click", atualizarGrafico);
-  carregarCampos();
-</script>
-</body>
-</html>
+</div>
+{% endblock %}

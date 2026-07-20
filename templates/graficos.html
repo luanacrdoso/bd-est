@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block head %}
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+{% endblock %}
+
+{% block conteudo %}
+<div>
+    <h1>Gráficos Estatísticos</h1>
+    <p class="subtitulo">Analise os campos numéricos e categóricos em gráficos de Barras, Pizza ou Dispersão.</p>
+</div>
+
+<div class="painel">
+    <div class="controles">
+        <div class="campo-controle">
+            <label for="campo-select">Campo de Dados</label>
+            <select id="campo-select">
+            </select>
+        </div>
+        <div class="campo-controle">
+            <label for="tipo-select">Tipo de Gráfico</label>
+            <select id="tipo-select">
+                <option value="pizza">Pizza (Proporções)</option>
+                <option value="barras">Barras (Comparações)</option>
+                <option value="dispersao">Dispersão (Distribuição)</option>
+            </select>
+        </div>
+        <button id="btn-gerar" type="button">Gerar Gráfico</button>
+    </div>
+    
+    <div id="grafico"></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/graficos.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,168 @@
+/* --- ESTILOS ORIGINAIS DO SEU AMIGO (MANTIDOS) --- */
+:root {
+    --bg: #11151c;
+    --painel: #1a2029;
+    --borda: #2a3140;
+    --texto: #e8ecf1;
+    --mudo: #8b93a3;
+    --acento: #2dd4bf;
+    --erro: #f18b8b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--texto);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 2.5rem 1.5rem;
+}
+
+main { max-width: 1200px; margin: 0 auto; }
+
+h1 { font-size: 1.75rem; font-weight: 600; margin: 0 0 0.25rem 0; }
+
+.subtitulo { color: var(--mudo); margin: 0 0 1.75rem 0; font-size: 1rem; }
+
+.painel {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.controles {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 1.25rem;
+}
+
+.campo-controle { display: flex; flex-direction: column; gap: .4rem; }
+
+label {
+    font-size: .7rem;
+    color: var(--mudo);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+select, input, button {
+    font-size: .9rem;
+    border-radius: 7px;
+    padding: .55rem .8rem;
+}
+
+select, input {
+    background: #0d1117;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    min-width: 160px;
+}
+
+select:focus, input:focus {
+    outline: 2px solid var(--acento);
+    outline-offset: 1px;
+}
+
+button {
+    background: var(--acento);
+    color: #06231f;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover { filter: brightness(1.08); }
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#status {
+    font-size: .85rem;
+    color: var(--mudo);
+    min-height: 1.2em;
+    margin-bottom: .5rem;
+}
+
+#status.erro { color: var(--erro); }
+
+#grafico { min-height: 400px; }
+
+/* --- NOVOS ESTILOS ADICIONADOS (CSS SIMPLES) --- */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .grid-layout { grid-template-columns: 1fr; }
+}
+
+h2 { font-size: 1.25rem; margin-top: 0; color: var(--acento); }
+
+/* Formulários */
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.form-linha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-linha input { width: 100%; }
+
+/* Tabela Simplificada */
+.wrapper-tabela {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    background: #0d1117;
+    color: var(--acento);
+    position: sticky;
+    top: 0;
+}
+
+tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+.btn-deletar {
+    background: #ef4444;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.btn-deletar:hover { background: #dc2626; }
+
+.acoes-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
