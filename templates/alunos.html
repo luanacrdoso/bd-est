@@ -6,7 +6,6 @@
         <h1>Lista de Alunos Registrados</h1>
         <p class="subtitulo">Consulte, pesquise por matrícula e remova registros acadêmicos do sistema.</p>
     </div>
-    <!-- Download direto do CSV persistido em disco -->
     <a href="/exportar" target="_blank">
         <button type="button">Exportar CSV</button>
     </a>
@@ -22,7 +21,6 @@
         </div>
     </div>
 
-    <!-- Tabela responsiva com rolagem automática -->
     <div class="wrapper-tabela">
         <table>
             <thead>
@@ -37,12 +35,10 @@
                 </tr>
             </thead>
             <tbody id="tabela-corpo">
-                <!-- Inserido dinamicamente pelo arquivo alunos.js -->
             </tbody>
         </table>
     </div>
 </div>
 
-<!-- Vincula o script JS que gerencia exclusivamente as chamadas de tabela e busca -->
 <script src="{{ url_for('static', filename='js/alunos.js') }}"></script>
 {% endblock %}

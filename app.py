@@ -63,7 +63,7 @@ def criar():
     if not all(k in novo for k in campos_obrigatorios):
         return jsonify({"erro": "Todos os campos do formulário são obrigatórios."}), 400
 
-    # vvita duplicidade de matrícula
+    # evita duplicidade de matrícula
     if novo["matricula"] in df["matricula"].values:
         return jsonify({"erro": f"A matrícula {novo['matricula']} já existe no sistema."}), 400
 

@@ -4,15 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>bd-est - Painel de Controle</title>
-    <!-- Vincula o arquivo CSS externo criado no Encontro 1 -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <!-- Espaço para scripts ou tags adicionais específicas de cada página (ex: Plotly) -->
     {% block head %}{% endblock %}
 </head>
 <body>
 
 <main>
-    <!-- Menu de Navegação Superior Integrado -->
+    <!-- Menu de navegação -->
     <nav class="painel" style="display: flex; gap: 1.5rem; margin-bottom: 2rem; padding: 1rem; align-items: center; flex-wrap: wrap;">
         <span style="font-weight: bold; color: var(--acento); margin-right: 1rem;">Portal Acadêmico</span>
         <a href="/" style="color: var(--texto); text-decoration: none;">Início</a>
@@ -24,10 +22,8 @@
         <a href="/visualizar-graficos" style="color: var(--texto); text-decoration: none;">Gráficos Estatísticos</a>
     </nav>
 
-    <!-- Área Global para exibição de erros e alertas de conexão -->
     <div id="status"></div>
 
-    <!-- Bloco dinâmico onde o conteúdo de cada página filha será injetado -->
     {% block conteudo %}{% endblock %}
 </main>
 
