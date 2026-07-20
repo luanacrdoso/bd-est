@@ -87,12 +87,12 @@ def deletar(matricula):
 def exportar_csv():
     return send_file(CSV_PATH, mimetype="text/csv", as_attachment=True, download_name="dados_atualizados.csv")
 
-CAMPO_ID = "matricula"
+CAMPO_ID = ["matricula", "nome", "data_nascimento"]
 
 # 6. Lista os campos que o usuário pode escolher para gerar o gráfico
 @app.route("/campos", methods=["GET"])
 def listar_campos():
-    campos = [coluna for coluna in df.columns if coluna != CAMPO_ID]
+    campos = [coluna for coluna in df.columns if coluna not in CAMPO_ID]
     return jsonify(campos)
 
 # 7. Retorna os dados prontos para gerar o gráfico que o usuário escolheu
