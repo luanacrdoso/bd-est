@@ -1,106 +1,105 @@
 {% extends 'base.html' %}
-
 {% block conteudo %}
 <div class="acoes-topo">
-    <div>
-        <h1>Lista de Alunos Registrados</h1>
-        <p class="subtitulo">Consulte, pesquise por matrícula e remova registros acadêmicos do sistema.</p>
-    </div>
-    <a href="/exportar" target="_blank">
-        <button type="button">Exportar CSV</button>
-    </a>
+  <div>
+    <h1>Lista de Alunos Registrados</h1>
+    <p class="subtitulo">Consulte, pesquise por nome ou matrícula e gerencie registros acadêmicos do sistema.</p>
+  </div>
+  <a href="/exportar" target="_blank">
+    <button type="button">Exportar CSV</button>
+  </a>
 </div>
 
 <div class="painel">
-    <div class="controles" style="justify-content: space-between; align-items: center; width: 100%;">
-        <h2>Filtrar Registros</h2>
-        <div class="campo-controle" style="flex-direction: row; align-items: center; gap: 0.5rem;">
-            <input type="number" id="busca-matricula" placeholder="Digite a Matrícula">
-            <button type="button" id="btn-buscar">Buscar</button>
-            <button type="button" id="btn-limpar-busca" style="background: #4b5563; color: white;">Limpar Filtro</button>
-        </div>
+  <div class="controles" style="justify-content: space-between; align-items: flex-end; width: 100%; gap: 1rem; flex-wrap: wrap;">
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+      <div class="campo-controle">
+        <label for="ordenar-por">Ordenar por:</label>
+        <select id="ordenar-por">
+          <option value="alfabetica">Ordem Alfabética</option>
+          <option value="recentes">Alunos mais Recentes</option>
+          <option value="antigos">Alunos mais Antigos</option>
+        </select>
+      </div>
+      <div class="campo-controle">
+        <label for="filtrar-curso">Filtrar por Curso:</label>
+        <select id="filtrar-curso">
+          <option value="TODOS">Todos os Cursos</option>
+        </select>
+      </div>
+      <button type="button" id="btn-confirmar-filtro">Confirmar Filtro</button>
     </div>
 
-    <div class="wrapper-tabela">
-        <table>
-            <thead>
-                <tr>
-                    <th>Matrícula</th>
-                    <th>Nome</th>
-                    <th>Curso</th>
-                    <th>Nascimento</th>
-                    <th>Ingresso</th>
-                    <th>Coeficiente</th>
-                    <th style="text-align: center;">Ações</th>
-                </tr>
-            </thead>
-            <tbody id="tabela-corpo">
-            </tbody>
-        </table>
+    <!-- Campo de Busca por Nome ou Matrícula -->
+    <div class="campo-controle" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+      <input type="text" id="busca-aluno" placeholder="Digite Nome ou Matrícula...">
+      <button type="button" id="btn-buscar">Buscar</button>
+      <button type="button" id="btn-limpar-busca" style="background: #4b5563; color: white;">Limpar Filtro</button>
     </div>
+  </div>
+
+  <div class="wrapper-tabela">
+    <table>
+      <thead>
+        <tr>
+          <th>Matrícula</th>
+          <th>Nome</th>
+          <th>Curso</th>
+          <th>Nascimento</th>
+          <th>Ingresso</th>
+          <th>Coeficiente</th>
+          <th style="text-align: center;">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-corpo">
+      </tbody>
+    </table>
+  </div>
 </div>
 
-<!-- Janela Modal de Edição (Visual Clarificado e Adaptado) -->
+<!-- Modal para Edição de Aluno -->
 <div id="modal-editar" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; justify-content: center; align-items: center;">
-    <div class="painel" style="max-width: 500px; width: 90%; background: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #e5e7eb;">
-        <h3 style="color: #111827; margin-top: 0; margin-bottom: 0.5rem;">Editar Dados do Aluno</h3>
-        <p style="color: #6b7280; font-size: 0.95rem; margin-bottom: 1.5rem;">
-            Matrícula: <strong id="edit-matricula-texto" style="color: #111827;"></strong>
-        </p>
-        
-        <form id="form-editar">
-            <input type="hidden" id="edit-matricula">
-            
-            <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                <label for="edit-nome" style="color: #374151; font-weight: 500;">Nome Completo</label>
-                <input type="text" id="edit-nome" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
-            </div>
-            
-            <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                <label for="edit-curso" style="color: #374151; font-weight: 500;">Curso</label>
-                <input type="text" id="edit-curso" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
-            </div>
-            
-            <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                <label for="edit-data-nasc" style="color: #374151; font-weight: 500;">Data de Nascimento</label>
-                <input type="date" id="edit-data-nasc" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
-            </div>
-            
-            <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                <label for="edit-ano-ingresso" style="color: #374151; font-weight: 500;">Ano de Ingresso</label>
-                <input type="number" id="edit-ano-ingresso" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
-            </div>
-            
-            <div class="campo-controle" style="margin-bottom: 1.8rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                <label for="edit-coeficiente" style="color: #374151; font-weight: 500;">Coeficiente de Rendimento</label>
-                <input type="number" id="edit-coeficiente" step="0.01" min="0" max="10" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
-            </div>
-            
-            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                <button type="button" id="btn-cancelar-editar" style="background: #6b7280; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Cancelar</button>
-                <button type="submit" style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Salvar Alterações</button>
-            </div>
-        </form>
-    </div>
+  <div class="painel" style="max-width: 500px; width: 90%; background: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #e5e7eb;">
+    <h3 style="color: #111827; margin-top: 0; margin-bottom: 0.5rem;">Editar Dados do Aluno</h3>
+    <p style="color: #6b7280; font-size: 0.95rem; margin-bottom: 1.5rem;">
+      Matrícula: <strong id="edit-matricula-texto" style="color: #111827;"></strong>
+    </p>
+
+    <form id="form-editar">
+      <input type="hidden" id="edit-matricula">
+
+      <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <label for="edit-nome" style="color: #374151; font-weight: 500;">Nome Completo</label>
+        <input type="text" id="edit-nome" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
+      </div>
+
+      <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <label for="edit-curso" style="color: #374151; font-weight: 500;">Curso</label>
+        <select id="edit-curso" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;"></select>
+      </div>
+
+      <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <label for="edit-data-nasc" style="color: #374151; font-weight: 500;">Data de Nascimento</label>
+        <input type="date" id="edit-data-nasc" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
+      </div>
+
+      <div class="campo-controle" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <label for="edit-ano-ingresso" style="color: #374151; font-weight: 500;">Ano de Ingresso</label>
+        <input type="number" id="edit-ano-ingresso" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
+      </div>
+
+      <div class="campo-controle" style="margin-bottom: 1.8rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <label for="edit-coeficiente" style="color: #374151; font-weight: 500;">Coeficiente de Rendimento</label>
+        <input type="number" id="edit-coeficiente" step="0.01" min="0" max="10" required style="padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; color: #000;">
+      </div>
+
+      <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+        <button type="button" id="btn-cancelar-editar" style="background: #6b7280; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Cancelar</button>
+        <button type="submit" style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Salvar Alterações</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <script src="{{ url_for('static', filename='js/alunos.js') }}"></script>
-
-<!-- Script auxiliar embutido para tratar e converter a data se ela vier com barras do CSV -->
-<script>
-    const originalAbrirModal = window.abrirFormularioEdicao;
-    window.abrirFormularioEdicao = async function(matricula) {
-        await originalAbrirModal(matricula);
-        
-        // Captura o input de data após o script principal preenchê-lo
-        const inputData = document.getElementById("edit-data-nasc");
-        if (inputData && inputData.value.includes("/")) {
-            // Se a data veio como DD/MM/AAAA, ela quebra o input. Convertemos para AAAA-MM-DD
-            const partes = inputData.value.split("/");
-            if (partes.length === 3) {
-                inputData.value = `${partes[2]}-${partes[1]}-${partes[0]}`;
-            }
-        }
-    }
-</script>
 {% endblock %}

@@ -1,10 +1,13 @@
 const status = document.getElementById("status");
 const tabelaCorpo = document.getElementById("tabela-corpo");
-const buscaMatricula = document.getElementById("busca-matricula");
+const buscaAluno = document.getElementById("busca-aluno");
 const btnBuscar = document.getElementById("btn-buscar");
 const btnLimparBusca = document.getElementById("btn-limpar-busca");
 
-// Elementos da Janela Modal de Edição (PUT)
+const selectOrdenar = document.getElementById("ordenar-por");
+const selectFiltrarCurso = document.getElementById("filtrar-curso");
+const btnConfirmarFiltro = document.getElementById("btn-confirmar-filtro");
+
 const modalEditar = document.getElementById("modal-editar");
 const formEditar = document.getElementById("form-editar");
 const editMatriculaTexto = document.getElementById("edit-matricula-texto");
@@ -15,7 +18,8 @@ const editDataNasc = document.getElementById("edit-data-nasc");
 const editAnoIngresso = document.getElementById("edit-ano-ingresso");
 const editCoeficiente = document.getElementById("edit-coeficiente");
 
-// Proteção caso o elemento de status não exista na página HTML
+let todosAlunos = [];
+
 function mostrarErro(mensagem) {
     if (status) {
         status.textContent = mensagem;
@@ -32,23 +36,69 @@ function limparStatus() {
     }
 }
 
-// 1. Carregar todos os alunos na inicialização (Original)
+async function carregarOpcoes() {
+    try {
+        const resp = await fetch("/opcoes-formulario");
+        const dados = await resp.json();
+        
+        selectFiltrarCurso.innerHTML = '<option value="TODOS">Todos os Cursos</option>';
+        dados.cursos.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c.nome;
+            opt.textContent = c.nome;
+            selectFiltrarCurso.appendChild(opt);
+        });
+
+        editCurso.innerHTML = '';
+        dados.cursos.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c.nome;
+            opt.textContent = c.nome;
+            editCurso.appendChild(opt);
+        });
+    } catch (e) {
+        mostrarErro("Erro ao carregar opções de cursos.");
+    }
+}
+
 async function carregarAlunos() {
     try {
         const resposta = await fetch("/registros");
-        const alunos = await resposta.json();
-        renderizarTabela(alunos);
+        todosAlunos = await resposta.json();
+        aplicarOrdenacaoEFiltro();
     } catch (erro) {
         mostrarErro("Erro ao carregar lista de alunos.");
     }
 }
 
-// 2. Renderizar os dados na tabela HTML (Com o botão Editar adicionado)
+function aplicarOrdenacaoEFiltro() {
+    let alunosFiltrados = [...todosAlunos];
+    
+    const cursoSelecionado = selectFiltrarCurso.value;
+    if (cursoSelecionado && cursoSelecionado !== "TODOS") {
+        alunosFiltrados = alunosFiltrados.filter(a => a.curso === cursoSelecionado);
+    }
+
+    const criterio = selectOrdenar.value;
+    if (criterio === "alfabetica") {
+        alunosFiltrados.sort((a, b) => a.nome.localeCompare(b.nome));
+    } else if (criterio === "recentes") {
+        alunosFiltrados.sort((a, b) => b.ano_ingresso - a.ano_ingresso);
+    } else if (criterio === "antigos") {
+        alunosFiltrados.sort((a, b) => a.ano_ingresso - b.ano_ingresso);
+    }
+
+    renderizarTabela(alunosFiltrados);
+}
+
 function renderizarTabela(alunos) {
     tabelaCorpo.innerHTML = "";
-    
-    // Se a busca retornar apenas um aluno isolado (objeto), transformamos em lista []
     const listaAlunos = Array.isArray(alunos) ? alunos : [alunos];
+    
+    if (listaAlunos.length === 0) {
+        tabelaCorpo.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Nenhum resultado encontrado.</td></tr>";
+        return;
+    }
 
     listaAlunos.forEach(aluno => {
         const tr = document.createElement("tr");
@@ -61,8 +111,8 @@ function renderizarTabela(alunos) {
             <td>${parseFloat(aluno.coeficiente).toFixed(2)}</td>
             <td>
                 <div style="display: flex; gap: 0.5rem; justify-content: center;">
-                    <button class="btn-editar" style="background: #f59e0b; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;" onclick="abrirFormularioEdicao(${aluno.matricula})">Editar</button>
-                    <button class="btn-deletar" onclick="deletarAluno(${aluno.matricula})">Excluir</button>
+                    <button class="btn-editar" style="background: #f59e0b; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;" onclick="abrirFormularioEdicao('${aluno.matricula}')">Editar</button>
+                    <button class="btn-deletar" onclick="deletarAluno('${aluno.matricula}')">Excluir</button>
                 </div>
             </td>
         `;
@@ -70,11 +120,9 @@ function renderizarTabela(alunos) {
     });
 }
 
-// 3. Deletar Aluno do banco local (Original)
 async function deletarAluno(matricula) {
     if (!confirm(`Tem certeza que deseja excluir a matrícula ${matricula}?`)) return;
     limparStatus();
-
     try {
         const resposta = await fetch(`/registros/${matricula}`, { method: "DELETE" });
         if (resposta.ok) {
@@ -87,96 +135,118 @@ async function deletarAluno(matricula) {
     }
 }
 
-// 4. Buscar Aluno por Matrícula (Original)
+// Evento de busca que consome a rota flexível (/registros/buscar?q=...)
 btnBuscar.addEventListener("click", async () => {
-    const mat = buscaMatricula.value;
-    if (!mat) return;
+    const termo = buscaAluno.value.trim();
+    if (!termo) {
+        carregarAlunos();
+        return;
+    }
     limparStatus();
-
     try {
-        const resposta = await fetch(`/registros/${mat}`);
+        const resposta = await fetch(`/registros/buscar?q=${encodeURIComponent(termo)}`);
         if (resposta.status === 404) {
-            mostrarErro("Aluno não encontrado.");
+            mostrarErro("Nenhum aluno encontrado com o termo informado.");
             tabelaCorpo.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Nenhum resultado encontrado.</td></tr>";
             return;
         }
-        const aluno = await resposta.json();
-        renderizarTabela(aluno); 
+        const alunosEncontrados = await resposta.json();
+        renderizarTabela(alunosEncontrados);
     } catch (erro) {
         mostrarErro("Erro ao realizar busca.");
     }
 });
 
-// 5. Limpar filtro de busca (Original)
+// Permite acionar a busca ao pressionar a tecla Enter na caixa de texto
+buscaAluno.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") {
+        btnBuscar.click();
+    }
+});
+
 btnLimparBusca.addEventListener("click", () => {
-    buscaMatricula.value = "";
+    buscaAluno.value = "";
+    selectOrdenar.value = "alfabetica";
+    selectFiltrarCurso.value = "TODOS";
     limparStatus();
     carregarAlunos();
 });
 
-// 6. Buscar dados e abrir a caixinha de Edição (Modal)
+btnConfirmarFiltro.addEventListener("click", () => {
+    limparStatus();
+    aplicarOrdenacaoEFiltro();
+});
+
+selectOrdenar.addEventListener("change", () => {
+    aplicarOrdenacaoEFiltro();
+});
+
 async function abrirFormularioEdicao(matricula) {
     limparStatus();
     try {
         const resposta = await fetch(`/registros/${matricula}`);
-        
         if (!resposta.ok) {
             mostrarErro("Erro ao buscar dados do aluno para editar.");
             return;
         }
-
         const aluno = await resposta.json();
 
-        // Preenche os campos do formulário flutuante com as informações do aluno
         editMatriculaTexto.textContent = aluno.matricula;
         editMatricula.value = aluno.matricula;
         editNome.value = aluno.nome;
         editCurso.value = aluno.curso;
-        editDataNasc.value = aluno.data_nascimento;
+        
+        if (aluno.data_nascimento && aluno.data_nascimento.includes("/")) {
+            const partes = aluno.data_nascimento.split("/");
+            if (partes.length === 3) {
+                editDataNasc.value = `${partes[2]}-${partes[1]}-${partes[0]}`;
+            }
+        } else {
+            editDataNasc.value = aluno.data_nascimento;
+        }
+
         editAnoIngresso.value = aluno.ano_ingresso;
         editCoeficiente.value = aluno.coeficiente;
 
-        // Torna a janela flutuante visível mudando o estilo de display
         modalEditar.style.display = "flex";
     } catch (erro) {
-        console.error("Erro interno no JS ao abrir modal:", erro);
-        // Altere a linha do alert para esta abaixo:
         alert("Erro detalhado: " + erro.message);
     }
 }
 
-// 7. Esconder a caixinha de edição (Fechar Modal)
 function fecharModal() {
     modalEditar.style.display = "none";
     formEditar.reset();
 }
 
-// 8. Evento de envio do formulário (Chama a rota PUT)
 if (formEditar) {
     formEditar.addEventListener("submit", async (evento) => {
-        evento.preventDefault(); // Impede que a página recarregue
+        evento.preventDefault();
         const matricula = editMatricula.value;
 
-        // Monta o objeto com os novos valores preenchidos na janela
+        let dataFormatada = editDataNasc.value;
+        if (dataFormatada.includes("-")) {
+            const partes = dataFormatada.split("-");
+            dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+        }
+
         const dadosAtualizados = {
             nome: editNome.value.trim(),
-            curso: editCurso.value.trim(),
-            data_nascimento: editDataNasc.value,
+            curso: editCurso.value,
+            data_nascimento: dataFormatada,
             ano_ingresso: parseInt(editAnoIngresso.value),
             coeficiente: parseFloat(editCoeficiente.value)
         };
 
         try {
-            // Dispara o PUT para o Python
             const resposta = await fetch(`/registros/${matricula}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(dadosAtualizados)
             });
-
             if (resposta.ok) {
                 fecharModal();
-                carregarAlunos(); // Atualiza a tabela com as novas informações
+                carregarAlunos();
             } else {
                 const resultado = await resposta.json();
                 alert(resultado.erro || "Erro ao atualizar dados.");
@@ -187,16 +257,15 @@ if (formEditar) {
     });
 }
 
-// Configura o clique do botão Cancelar dentro do modal
 const btnCancelarEditar = document.getElementById("btn-cancelar-editar");
 if (btnCancelarEditar) {
     btnCancelarEditar.addEventListener("click", fecharModal);
 }
 
-// Vincula as funções ao escopo global (window) para que o HTML consiga executá-las nos cliques nativos
 window.deletarAluno = deletarAluno;
 window.abrirFormularioEdicao = abrirFormularioEdicao;
 window.fecharModal = fecharModal;
 
-// Inicia o carregamento da tabela assim que a página abre
-carregarAlunos();
+carregarOpcoes().then(() => {
+    carregarAlunos();
+});
