@@ -1,39 +1,51 @@
 {% extends 'base.html' %}
-
 {% block conteudo %}
 <div class="painel" style="max-width: 600px; margin: 0 auto;">
-    <h2>Cadastrar Novo Registro Acadêmico</h2>
-    <p class="subtitulo" style="margin-bottom: 1.5rem;">Preencha todos os dados abaixo para salvar o aluno no banco local.</p>
-    
-    <form id="form-cadastro" class="form-grupo">
-        <div class="form-linha">
-            <label for="cad-matricula">Número de Matrícula</label>
-            <input type="number" id="cad-matricula" required placeholder="Ex: 2415080001">
-        </div>
-        <div class="form-linha">
-            <label for="cad-nome">Nome Completo</label>
-            <input type="text" id="cad-nome" required placeholder="Nome do estudante">
-        </div>
-        <div class="form-linha">
-            <label for="cad-curso">Curso</label>
-            <input type="text" id="cad-curso" required placeholder="Ex: Engenharia Civil">
-        </div>
-        <div class="form-linha">
-            <label for="cad-data">Data de Nascimento</label>
-            <input type="text" id="cad-data" placeholder="DD/MM/AAAA" required>
-        </div>
-        <div class="form-linha">
-            <label for="cad-ingresso">Ano de Ingresso</label>
-            <input type="number" id="cad-ingresso" required placeholder="Ex: 2024">
-        </div>
-        <div class="form-linha">
-            <label for="cad-coeficiente">Coeficiente de Rendimento (IRA)</label>
-            <input type="number" step="0.01" id="cad-coeficiente" placeholder="Ex: 8.50" required>
-        </div>
-        <div style="margin-top: 1.5rem;">
-            <button type="submit" style="width: 100%; padding: 0.8rem;">Salvar Registro do Aluno</button>
-        </div>
-    </form>
+  <h2>Cadastrar Registro Acadêmico</h2>
+  <p class="subtitulo" style="margin-bottom: 1.5rem;">Preencha todos os dados abaixo para salvar o aluno no banco local.</p>
+
+  <form id="form-cadastro" class="form-grupo">
+    <div class="form-linha" style="display: flex; gap: 1.5rem; margin-bottom: 1rem;">
+      <label><input type="radio" name="tipo_aluno" value="novo" checked> Cadastrar aluno novo</label>
+      <label><input type="radio" name="tipo_aluno" value="existente"> Cadastrar aluno existente</label>
+    </div>
+
+    <!-- Linha da matrícula: Escondida por padrão porque 'novo' vem marcado -->
+    <div class="form-linha" id="linha-matricula" style="display: none;">
+      <label for="cad-matricula">Número de Matrícula</label>
+      <input type="text" id="cad-matricula" placeholder="Digite a matrícula existente">
+    </div>
+
+    <!-- Campo Nome como INPUT de texto -->
+    <div class="form-linha">
+      <label for="cad-nome">Nome Completo</label>
+      <input type="text" id="cad-nome" required placeholder="Digite o nome completo do aluno">
+    </div>
+
+    <div class="form-linha">
+      <label for="cad-curso">Curso</label>
+      <select id="cad-curso" required></select>
+    </div>
+
+    <div class="form-linha">
+      <label for="cad-data">Data de Nascimento</label>
+      <input type="date" id="cad-data" required>
+    </div>
+
+    <div class="form-linha">
+      <label for="cad-ingresso">Ano de Ingresso</label>
+      <input type="number" id="cad-ingresso" required placeholder="Ex: 2024">
+    </div>
+
+    <div class="form-linha">
+      <label for="cad-coeficiente">Coeficiente de Rendimento (IRA)</label>
+      <input type="number" step="0.01" id="cad-coeficiente" placeholder="Ex: 8.50" required min="0" max="10">
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <button type="submit" style="width: 100%; padding: 0.8rem;">Salvar Registro do Aluno</button>
+    </div>
+  </form>
 </div>
 
 <script src="{{ url_for('static', filename='js/cadastrar.js') }}"></script>
